@@ -1,10 +1,14 @@
-import pino from 'pino';
+import pino, { type LoggerOptions } from 'pino';
 import { env } from '../config/env';
 
-export const logger = pino({
+const options: LoggerOptions = {
   level: env.logLevel,
-  transport:
-    env.nodeEnv === 'development'
-      ? { target: 'pino-pretty', options: { colorize: true } }
-      : undefined,
-});
+  ...(env.nodeEnv !== 'production' && {
+    transport: {
+      target: 'pino-pretty',
+      options: { colorize: true },
+    },
+  }),
+};
+
+export const logger = pino(options);

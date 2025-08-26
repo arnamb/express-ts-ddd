@@ -1,8 +1,7 @@
-import { Router } from "express";
+import { Router } from 'express';
 import health from './health.routes';
 
-const api = Router();
+const router = Router();
+router.use(health);
 
-api.use(health)
-
-export default api;
+export default router;
