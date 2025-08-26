@@ -1,0 +1,19 @@
+{
+  // Use workspace TypeScript/ESLint if available
+  "typescript.tsdk": ".yarn/sdks/typescript/lib",
+  "eslint.runtime": ".yarn/sdks/eslint/bin/eslint.js",
+
+  // Format on save with Prettier
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Also apply ESLint fixes on save (imports, no-unused-vars, etc.)
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Keep the UI tidy
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "files.eol": "\n",
+  "prettier.configPath": ".prettierrc.json"
+}
